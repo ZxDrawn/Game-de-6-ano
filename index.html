@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 6° Ano - Desafio do Conhecimento</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Tela Inicial e Configuração -->
+        <div id="start-screen" class="screen active">
+            <h1 class="christmas-header">🎄 Feliz Natal! 🎅</h1>
+            <h1 class="animate-pop">Desafio 6° Ano</h1>
+            <p>Preparem-se para a competição!</p>
+
+            <div class="setup-container">
+                <label>Quantas Turmas?</label>
+                <div class="team-count-selector">
+                    <button class="count-btn active" data-count="1">1</button>
+                    <button class="count-btn" data-count="2">2</button>
+                    <button class="count-btn" data-count="3">3</button>
+                </div>
+
+                <div id="team-inputs" class="team-inputs">
+                    <div class="team-input-group">
+                        <input type="text" id="team1-name" placeholder="Nome da Equipe 1" value="Equipe 1">
+                        <div class="color-picker" data-team="0">
+                            <div class="color-option selected" style="background: #e74c3c;" data-color="#e74c3c"></div>
+                            <div class="color-option" style="background: #3498db;" data-color="#3498db"></div>
+                            <div class="color-option" style="background: #f1c40f;" data-color="#f1c40f"></div>
+                            <div class="color-option" style="background: #9b59b6;" data-color="#9b59b6"></div>
+                            <div class="color-option" style="background: #2ecc71;" data-color="#2ecc71"></div>
+                        </div>
+                    </div>
+
+                    <div class="team-input-group hidden" id="group-team2">
+                        <input type="text" id="team2-name" placeholder="Nome da Equipe 2" value="Equipe 2">
+                        <div class="color-picker" data-team="1">
+                            <div class="color-option" style="background: #e74c3c;" data-color="#e74c3c"></div>
+                            <div class="color-option selected" style="background: #3498db;" data-color="#3498db"></div>
+                            <div class="color-option" style="background: #f1c40f;" data-color="#f1c40f"></div>
+                            <div class="color-option" style="background: #9b59b6;" data-color="#9b59b6"></div>
+                            <div class="color-option" style="background: #2ecc71;" data-color="#2ecc71"></div>
+                        </div>
+                    </div>
+
+                    <div class="team-input-group hidden" id="group-team3">
+                        <input type="text" id="team3-name" placeholder="Nome da Equipe 3" value="Equipe 3">
+                        <div class="color-picker" data-team="2">
+                            <div class="color-option" style="background: #e74c3c;" data-color="#e74c3c"></div>
+                            <div class="color-option" style="background: #3498db;" data-color="#3498db"></div>
+                            <div class="color-option" style="background: #f1c40f;" data-color="#f1c40f"></div>
+                            <div class="color-option" style="background: #9b59b6;" data-color="#9b59b6"></div>
+                            <div class="color-option selected" style="background: #2ecc71;" data-color="#2ecc71"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <label style="margin-top: 15px; display: block;">Tempo por Pergunta</label>
+                <div class="time-selector">
+                    <button class="time-btn" data-time="10">10s</button>
+                    <button class="time-btn" data-time="15">15s</button>
+                    <button class="time-btn active" data-time="20">20s</button>
+                    <button class="time-btn" data-time="25">25s</button>
+                    <button class="time-btn" data-time="30">30s</button>
+                </div>
+            </div>
+
+            <button id="start-btn" class="btn-primary">Começar Jogo</button>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen">
+            <div class="top-controls">
+                <button id="exit-btn" class="btn-small">Sair</button>
+            </div>
+
+            <div class="header-bar">
+                <div class="badges">
+                    <span id="category-badge">Categoria</span>
+                    <span id="difficulty-badge" class="badge-medium">Médio</span>
+                </div>
+
+                <div class="timer-display">
+                    <span id="timer-value">20</span>s
+                </div>
+
+                <div class="turn-indicator">
+                    <span id="current-team-name">Equipe 1</span>
+                    <span id="current-team-score">0 pts</span>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text">Pergunta aqui?</h2>
+            </div>
+
+            <div class="options-container" id="options-container">
+                <!-- Opções serão inseridas via JS -->
+            </div>
+
+            <p id="feedback-msg" class="hidden"></p>
+            <button id="next-btn" class="btn-secondary hidden">Próxima Pergunta</button>
+        </div>
+
+        <!-- Tela Final -->
+        <div id="end-screen" class="screen">
+            <h2>Fim de Jogo!</h2>
+
+            <div id="ranking-container">
+                <!-- Ranking será inserido aqui -->
+            </div>
+
+            <button id="restart-btn" class="btn-primary">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

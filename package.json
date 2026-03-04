@@ -1,0 +1,17 @@
+{
+  "name": "quiz-6-ano",
+  "version": "1.0.0",
+  "description": "Game de Perguntas para o 6º Ano",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . \"Desafio 6 Ano\" --platform=win32 --arch=x64 --out=dist --overwrite --icon=icon.ico"
+  },
+  "keywords": [],
+  "author": "Kaiky",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-packager": "^17.1.2"
+  }
+}
